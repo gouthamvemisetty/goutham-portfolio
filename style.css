@@ -1,0 +1,214 @@
+/* -------- GLOBAL STYLING -------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+    line-height: 1.6;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    padding-bottom: 10px;
+}
+
+.section {
+    padding: 40px;
+    max-width: 1000px;
+    margin: auto;
+    transition: background 0.4s ease;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+/* -------- HEADER -------- */
+.header {
+    text-align: center;
+    background: #111;
+    color: white;
+    padding: 60px 20px;
+    transition: background 0.4s ease;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    margin-top: 10px;
+    color: #ddd;
+}
+
+.contact p a {
+    color: #00adee;
+    text-decoration: none;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 20px;
+    display: inline-block;
+    background: #00adee;
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    border-radius: 6px;
+    font-size: 15px;
+    transition: 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #0084b4;
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 15px rgba(0,0,0,0.25);
+}
+
+/* -------- SKILLS GRID -------- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* -------- PROJECTS -------- */
+.project {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* -------- FOOTER -------- */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+    color: white;
+    margin-top: 30px;
+}
+
+/* -------------------------
+   DARK MODE
+-------------------------*/
+body.dark {
+    background: #0d1117;
+    color: #e6e6e6;
+}
+
+.dark .header {
+    background: #161b22;
+}
+
+.dark .project {
+    background: #161b22;
+    box-shadow: 0 0 10px rgba(255,255,255,0.08);
+}
+
+.dark a {
+    color: #58a6ff;
+}
+
+.dark .btn {
+    background: #238636;
+}
+
+.dark .btn:hover {
+    background: #2ea043;
+}
+
+.dark .footer {
+    background: #161b22;
+}
+
+.dark .modal-content {
+    background: #161b22;
+}
+
+/* -------------------------
+   DARK MODE TOGGLE BUTTON
+-------------------------*/
+#darkModeToggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #00adee;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    font-size: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.4s ease, background 0.4s ease;
+    z-index: 99999;
+}
+
+#darkModeToggle:hover {
+    transform: rotate(20deg) scale(1.1);
+    background: #0084b4;
+}
+
+body.dark #darkModeToggle {
+    background: #333;
+    color: #fff;
+}
+
+body.dark #darkModeToggle:hover {
+    background: #555;
+}
+
+/* -------------------------
+   RESUME MODAL
+-------------------------*/
+.modal {
+    display: none;
+    position: fixed;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: white;
+    width: 85%;
+    max-width: 900px;
+    padding: 20px;
+    border-radius: 12px;
+    animation: popupShow 0.35s ease-out;
+}
+
+.close {
+    float: right;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@keyframes popupShow {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* -------------------------
+   FADE-UP ANIMATION
+-------------------------*/
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+    animation-play-state: paused;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
